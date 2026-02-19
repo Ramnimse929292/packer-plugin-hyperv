@@ -1,0 +1,20 @@
+name: Notify Integration Release (Dispatch)
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Notify HashiCorp
+        run: |
+          curl -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            https://api.github.com/repos/hashicorp/packer/dispatches \
+            -d '{"event_type":"plugin-release","client_payload":{"repo":"Ramnimse929292/packer-plugin-hyperv","tag":"${{ github.event.release.tag_name }}"}}'
